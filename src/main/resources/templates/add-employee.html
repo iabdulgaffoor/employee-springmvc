@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<link rel="icon" type="image/png" th:href="@{/icons/favicon_blue.png}" />
+	<link rel="stylesheet" type="text/css" th:href="@{/css/main.css}" />
+	<title>Add Employee</title>
+</head>
+
+<body>
+	<header>
+		<nav>
+			<ul class="nav-ul btn-bclr center">
+				<li><a class="link-btn btn-fclr bold-font anchor-style" href="/">Home</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/add-employee">Add</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/employees">Data</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/about">About</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/contact">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<p th:if="${message}" id="messagebox" class="center" th:text="${message}"></p>
+		<div class="center form-container">
+			<form th:action="@{/add-employee}" th:object="${employee}" method="post">
+				<h3 class="form-row" th:text="*{employeeId} != null ? 'Update Employee' : 'Add Employee'"></h3>
+				<div class="form-row" style="display: none;">
+					<input type="number" th:field="*{employeeId}" min="1" />
+				</div>
+				<div class="form-row">
+					<label for="fullName">Full Name:</label>
+					<input type="text" id="fullName" th:field="*{employeeName}" autofocus required />
+				</div>
+				<div class="form-row">
+					<label for="age">Age:</label>
+					<input type="number" id="age" min="18" max="55" th:field="*{employeeAge}" required />
+				</div>
+				<div class="form-row">
+					<label for="department">Department:</label>
+					<select id="department" th:field="*{employeeDepartment}" required>
+						<option value="IT">IT</option>
+						<option value="HR">Human Resource (HR)</option>
+						<option value="QA">Quality Assurance(QA)</option>
+						<option value="RD">Research & Development (R & D)</option>
+					</select>
+				</div>
+				<div class="form-row">
+					<label for="salary">Salary:</label>
+					<input type="number" id="salary" th:field="*{employeeSalary}" min="3000" max="200000" step="0.01"
+						required />
+				</div>
+				<div class="form-row">
+					<input type="submit" th:value="*{employeeId} != null ? 'Update' : 'Add'" />
+				</div>
+			</form>
+		</div>
+	</main>
+	<footer>
+		<h6>copyrights</h6>
+	</footer>
+	<script>
+		const msg = document.getElementById("messagebox");
+		if (msg) {
+			setTimeout(() => {msg.classList.add("hidden")}, 5000);
+		}
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<link rel="icon" type="image/png" th:href="@{/icons/favicon_blue.png}" />
+	<link rel="stylesheet" type="text/css" th:href="@{/css/main.css}" />
+	<title>Employees Table</title>
+</head>
+
+<body>
+	<header>
+		<nav>
+			<ul class="nav-ul btn-bclr center">
+				<li><a class="link-btn btn-fclr bold-font anchor-style" href="/">Home</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/add-employee">Add</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/employees">Data</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/about">About</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/contact">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<h3 class="center" th:if="${employees==null or #lists.isEmpty(employees)}">
+			No Employees Data available. <a href="/add-employee">create one</a>
+		</h3>
+		<div class="center table-container">
+			<table border="1" th:if="${employees!=null and !#lists.isEmpty(employees)}">
+				<tr>
+					<th>Name</th>
+					<th>Age</th>
+					<th>Department</th>
+					<th>Salary</th>
+					<th>UD operations</th>
+				</tr>
+				<tr th:each="emp: ${employees}">
+					<td th:text="${emp.employeeName}"></td>
+					<td th:text="${emp.employeeAge}"></td>
+					<td th:text="${emp.employeeDepartment}"></td>
+					<td th:text="${emp.employeeSalary}"></td>
+					<td>
+						<button class="anchor-style" th:attr="data-id=${emp.employeeId}" onclick="setUpdateId(this)" href="#">Update</button>
+						<a class="anchor-style link-btn" th:href="@{/delete(id=${emp.employeeId})}">Delete</a>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<form id="updateForm" th:action="@{/setUpdateEmployee}" method="get" style="display: none;">
+			<input type="hidden" name="id" id="hiddenId" />
+		</form>
+	</main>
+</body>
+<script>
+	function setUpdateId(element) {
+		const id = element.dataset.id;
+		document.getElementById('hiddenId').value = id;
+		document.getElementById('updateForm').submit();
+	}
+</script>
+</html>

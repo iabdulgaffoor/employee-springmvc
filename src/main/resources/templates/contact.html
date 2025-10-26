@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<link rel="icon" type="image/png" th:href="@{/icons/favicon_blue.png}" />
+	<link rel="stylesheet" type="text/css" th:href="@{/css/main.css}" />
+	<title>Add Employee</title>
+</head>
+
+<body>
+	<header>
+		<nav>
+			<ul class="nav-ul btn-bclr center">
+				<li><a class="link-btn btn-fclr bold-font anchor-style" href="/">Home</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/add-employee">Add</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/employees">Data</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/about">About</a></li>
+				<li><a class="link-btn btn-fclr anchor-style" href="/contact">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<p th:if="${message}" id="messagebox" class="center" th:text="${message}"></p>
+		<div class="center form-container">
+			<form th:action="@{/contact}" th:object="${contactForm}" method="post">
+				<h3 class="form-row">Contact Form</h3>
+				<div class="form-row" style="display: none;">
+					<input type="number" th:field="*{id}" />
+				</div>
+				<div class="form-row">
+					<label for="fullName">Full Name:</label>
+					<input type="text" id="fullName" th:field="*{name}" autofocus required />
+				</div>
+				<div class="form-row">
+					<label for="subject">Subject:</label>
+					<input type="text" id="subject" maxlength="50" th:field="*{subject}" required />
+				</div>
+				<div class="form-row">
+					<label for="email">Email:</label>
+					<input type="email" id="email" th:field="*{email}" required />
+				</div>
+				<div class="form-row">
+					<label for="message">Message:</label>
+					<input type="text" id="message" th:field="*{message}" maxlength="500" required />
+				</div>
+				<div class="form-row">
+					<input type="submit" value="Send" />
+				</div>
+			</form>
+		</div>
+	</main>
+	<footer>
+		<h6>copyrights</h6>
+	</footer>
+	<script>
+		const msg = document.getElementById("messagebox");
+		if (msg) {
+			setTimeout(() => {msg.classList.add("hidden")}, 5000);
+		}
+	</script>
+</body>
+
+</html>
